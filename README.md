@@ -1,6 +1,8 @@
-# 🏆 VisionVerify: Vision-First Claim Verification Engine
+# VisionVerify
 
-VisionVerify is an automated, auditable, and interview-defensible claims verification platform. Following the core principle that **"Images are the primary source of truth,"** the system uses a strict 6-step vision-first pipeline to verify claim texts against visual evidence.
+**Vision-First Claim Verification Engine for Explainable and Auditable Damage Assessment**
+
+VisionVerify is an evidence-first claim verification engine that analyzes images, evaluates evidence sufficiency, and deterministically classifies claims as Supported, Contradicted, or Not Enough Information. Designed for explainability, auditability, and reproducible decision-making.
 
 ---
 
