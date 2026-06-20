@@ -2,7 +2,7 @@
 
 **Vision-First Claim Verification Engine for Explainable and Auditable Damage Assessment**
 
-VisionVerify is an evidence-first claim verification engine that analyzes images, evaluates evidence sufficiency, and deterministically classifies claims as Supported, Contradicted, or Not Enough Information. Designed for explainability, auditability, and reproducible decision-making.
+VisionVerify is an evidence-first claim verification engine that analyzes images, evaluates evidence sufficiency, and deterministically classifies claims as Supported, Contradicted, or Not Enough Information. Designed for explainability, auditability, and reproducible evidence-based decision support.
 
 ---
 
@@ -88,7 +88,7 @@ To run the interactive web interface showing step-by-step claims inspection and 
    ```
 
 ### Features of the Web Dashboard:
-- **Sidebar Selector**: Choose from the 20 official challenge sample claims.
+- **Sidebar Selector**: Choose from the available evaluation claims loaded into the system.
 - **6-Step Interactive Stepper**: Click through Claim Extraction, Vision Analysis, Sufficiency, Matching, Decision, and Evidence Trace to see intermediate data, mock images, and confidence factors.
 - **Bulk Evaluation Panel**: View total claims, accuracy matrix, and average confidence.
 - **CSV Exporter**: Click "Export CSV" to download the audited 14-column report.
