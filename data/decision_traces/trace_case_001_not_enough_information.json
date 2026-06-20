@@ -1,0 +1,90 @@
+{
+    "claim_id": "Case_001",
+    "user_id": "user_002",
+    "user_claim": "Customer: Morning. I parked near office and later noticed something off in the front. | Agent: Is this about one part or multiple parts? | Customer: Two things, I think. The front bumper looks damaged and the left headlight also looks affected. | Agent: Should we review both as part of this claim? | Customer: Yes, front bumper and left headlight together.",
+    "claim_object": "car",
+    "images": [
+        "test/case_001/img_1.jpg",
+        "test/case_001/img_2.jpg",
+        "test/case_001/img_3.jpg"
+    ],
+    "user_history": "Mostly accepted vehicle claims with one manual review",
+    "evidence_req": "The claimed car panel or bumper should be visible from an angle where surface marks or deformation can be assessed.",
+    "claim_extraction": {
+        "issue_type": "broken_part",
+        "object_part": "front_bumper",
+        "severity": "medium"
+    },
+    "vision_analysis": [
+        {
+            "image": "test/case_001/img_1.jpg",
+            "image_clarity": "mediocre",
+            "visible_parts": [],
+            "visible_issues": [],
+            "damage_extent": "none",
+            "coverage_adequate": false
+        },
+        {
+            "image": "test/case_001/img_2.jpg",
+            "image_clarity": "mediocre",
+            "visible_parts": [],
+            "visible_issues": [],
+            "damage_extent": "none",
+            "coverage_adequate": false
+        },
+        {
+            "image": "test/case_001/img_3.jpg",
+            "image_clarity": "mediocre",
+            "visible_parts": [],
+            "visible_issues": [],
+            "damage_extent": "none",
+            "coverage_adequate": false
+        }
+    ],
+    "evidence_sufficiency": {
+        "sufficient": false,
+        "reason": "The claimed part 'front bumper' is not visible in any of the provided images.",
+        "all_poor": false,
+        "has_wrong_object": false,
+        "part_visible_idx": -1
+    },
+    "matching": {
+        "match_type": "NO_MATCH",
+        "confidence": 0.35,
+        "factors": {
+            "image_quality": 0.6,
+            "coverage": 0.4,
+            "claim_match": 0.2
+        }
+    },
+    "decision": {
+        "claim_status": "not_enough_information",
+        "confidence": null,
+        "confidence_level": "N/A",
+        "confidence_factors": {
+            "image_quality": 0.6,
+            "coverage": 0.4,
+            "claim_match": 0.2
+        }
+    },
+    "evidence_trace": {
+        "observations": [
+            "Image test/case_001/img_1.jpg: Captured with mediocre clarity, showing no identifiable parts.",
+            "Image test/case_001/img_2.jpg: Captured with mediocre clarity, showing no identifiable parts.",
+            "Image test/case_001/img_3.jpg: Captured with mediocre clarity, showing no identifiable parts.",
+            "Evidence sufficiency check failed: The claimed part 'front bumper' is not visible in any of the provided images.",
+            "Auditor Alert: User history contains context (Mostly accepted vehicle claims with one manual review)."
+        ],
+        "supporting_images": [],
+        "decision_reasoning": "The claims verification engine returned not enough information. The claimed part 'front bumper' is not visible in any of the provided images. Additional high-resolution images showing the claimed part from multiple angles are required."
+    },
+    "evidence_standard_met": "false",
+    "evidence_standard_met_reason": "The claimed part 'front bumper' is not visible in any of the provided images.",
+    "risk_flags": "wrong_angle;damage_not_visible;low_light_or_glare",
+    "issue_type": "unknown",
+    "object_part": "front_bumper",
+    "claim_status_justification": "The claims verification engine returned not enough information. The claimed part 'front bumper' is not visible in any of the provided images. Additional high-resolution images showing the claimed part from multiple angles are required.",
+    "supporting_image_ids": "none",
+    "valid_image": "true",
+    "severity": "unknown"
+}

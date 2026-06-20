@@ -1,0 +1,70 @@
+{
+    "claim_id": "Case_020",
+    "user_id": "user_030",
+    "user_claim": "Customer: Package seal side se open jaisa lag raha tha. | Agent: Torn-open package claim? | Customer: Haan, mujhe lag raha hai package torn open tha. | Agent: Missing item bhi hai? | Customer: Nahi, sirf package torn-open review.",
+    "claim_object": "package",
+    "images": [
+        "test/case_030/img_1.jpg"
+    ],
+    "user_history": "Mostly accepted package claims",
+    "evidence_req": "The package exterior and claimed side, corner, flap, or seal should be visible clearly enough to inspect packaging damage.",
+    "claim_extraction": {
+        "issue_type": "torn_packaging",
+        "object_part": "seal",
+        "severity": "medium"
+    },
+    "vision_analysis": [
+        {
+            "image": "test/case_030/img_1.jpg",
+            "image_clarity": "mediocre",
+            "visible_parts": [],
+            "visible_issues": [],
+            "damage_extent": "none",
+            "coverage_adequate": false
+        }
+    ],
+    "evidence_sufficiency": {
+        "sufficient": false,
+        "reason": "The claimed part 'seal' is not visible in any of the provided images.",
+        "all_poor": false,
+        "has_wrong_object": false,
+        "part_visible_idx": -1
+    },
+    "matching": {
+        "match_type": "NO_MATCH",
+        "confidence": 0.35,
+        "factors": {
+            "image_quality": 0.6,
+            "coverage": 0.4,
+            "claim_match": 0.2
+        }
+    },
+    "decision": {
+        "claim_status": "not_enough_information",
+        "confidence": null,
+        "confidence_level": "N/A",
+        "confidence_factors": {
+            "image_quality": 0.6,
+            "coverage": 0.4,
+            "claim_match": 0.2
+        }
+    },
+    "evidence_trace": {
+        "observations": [
+            "Image test/case_030/img_1.jpg: Captured with mediocre clarity, showing no identifiable parts.",
+            "Evidence sufficiency check failed: The claimed part 'seal' is not visible in any of the provided images.",
+            "Auditor Alert: User history contains context (Mostly accepted package claims)."
+        ],
+        "supporting_images": [],
+        "decision_reasoning": "The claims verification engine returned not enough information. The claimed part 'seal' is not visible in any of the provided images. Additional high-resolution images showing the claimed part from multiple angles are required."
+    },
+    "evidence_standard_met": "false",
+    "evidence_standard_met_reason": "The claimed part 'seal' is not visible in any of the provided images.",
+    "risk_flags": "wrong_angle;damage_not_visible;low_light_or_glare",
+    "issue_type": "unknown",
+    "object_part": "seal",
+    "claim_status_justification": "The claims verification engine returned not enough information. The claimed part 'seal' is not visible in any of the provided images. Additional high-resolution images showing the claimed part from multiple angles are required.",
+    "supporting_image_ids": "none",
+    "valid_image": "true",
+    "severity": "unknown"
+}

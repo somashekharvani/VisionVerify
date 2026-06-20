@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisionVerify - claim audit platform</title>
+    <!-- Outfit Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0e17;
+            --bg-card: rgba(20, 30, 48, 0.6);
+            --bg-card-hover: rgba(28, 43, 69, 0.85);
+            --border-glow: rgba(0, 168, 255, 0.2);
+            --border-glow-active: rgba(0, 168, 255, 0.6);
+            --text-primary: #f5f6fa;
+            --text-secondary: #a0a5b5;
+            --accent-blue: #00d2d3;
+            --accent-green: #10ac84;
+            --accent-red: #ee5253;
+            --accent-orange: #ff9f43;
+            --glass-border: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            background-image: 
+                radial-gradient(at 10% 10%, rgba(0, 210, 211, 0.1) 0px, transparent 50%),
+                radial-gradient(at 90% 90%, rgba(16, 172, 132, 0.1) 0px, transparent 50%),
+                radial-gradient(at 50% 50%, rgba(238, 82, 83, 0.05) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Header Style */
+        header {
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 14, 23, 0.8);
+        }
+
+        .logo-section h1 {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-section p {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .mode-indicator {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            font-size: 13px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .indicator-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-blue);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--accent-blue);
+        }
+
+        /* Container Layout */
+        .app-container {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            flex: 1;
+            height: calc(100vh - 77px);
+        }
+
+        /* Sidebar Style */
+        .sidebar {
+            border-right: 1px solid var(--glass-border);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            overflow-y: auto;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .claims-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .claim-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 14px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .claim-card:hover {
+            background: var(--bg-card-hover);
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .claim-card.active {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 10px rgba(0, 210, 211, 0.25);
+            background: rgba(0, 210, 211, 0.05);
+        }
+
+        .claim-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .claim-id {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--accent-blue);
+        }
+
+        .status-badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 10px;
+            text-transform: uppercase;
+        }
+
+        .status-supported {
+            background: rgba(16, 172, 132, 0.15);
+            color: var(--accent-green);
+            border: 1px solid rgba(16, 172, 132, 0.3);
+        }
+
+        .status-contradicted {
+            background: rgba(238, 82, 83, 0.15);
+            color: var(--accent-red);
+            border: 1px solid rgba(238, 82, 83, 0.3);
+        }
+
+        .status-noi {
+            background: rgba(255, 159, 67, 0.15);
+            color: var(--accent-orange);
+            border: 1px solid rgba(255, 159, 67, 0.3);
+        }
+
+        .claim-desc {
+            font-size: 13px;
+            color: var(--text-primary);
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .btn-evaluate-all {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+            border: none;
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .btn-evaluate-all:hover {
+            opacity: 0.9;
+        }
+
+        /* Main Audit Panel */
+        .main-panel {
+            padding: 20px 40px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .inspector-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--text-secondary);
+            text-align: center;
+            gap: 15px;
+        }
+
+        .inspector-placeholder svg {
+            width: 80px;
+            height: 80px;
+            stroke: var(--text-secondary);
+            opacity: 0.3;
+        }
+
+        /* Claim Inspector Grid */
+        .inspector-grid {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 24px;
+            backdrop-filter: blur(12px);
+        }
+
+        .card-header-verify {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+        }
+
+        .claim-title-text {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .claim-meta-sub {
+            font-size: 13px;
+            color: var(--text-secondary);
+            display: flex;
+            gap: 20px;
+        }
+
+        /* Visual Stepper Styling */
+        .stepper-container {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .step-node {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .step-node.active {
+            border-color: var(--accent-blue);
+            background: rgba(0, 210, 211, 0.05);
+        }
+
+        .step-node.completed {
+            border-color: var(--accent-green);
+            background: rgba(16, 172, 132, 0.05);
+        }
+
+        .step-num {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 2px;
+            text-transform: uppercase;
+        }
+
+        .step-node.active .step-num {
+            color: var(--accent-blue);
+        }
+
+        .step-node.completed .step-num {
+            color: var(--accent-green);
+        }
+
+        .step-name {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Step Details Panel */
+        .step-details-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .detail-label {
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        .detail-value {
+            font-weight: 500;
+            font-size: 13px;
+            text-align: right;
+        }
+
+        /* Image Viewer Grid */
+        .image-viewer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .image-card {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            position: relative;
+            background: rgba(0, 0, 0, 0.3);
+            aspect-ratio: 1;
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .image-card img:hover {
+            transform: scale(1.05);
+        }
+
+        .image-card-footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 14, 23, 0.85);
+            padding: 6px 10px;
+            font-size: 11px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Confidence factors display */
+        .factors-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .factor-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .factor-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+        }
+
+        .factor-bar-bg {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .factor-bar-fill {
+            height: 100%;
+            border-radius: 3px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+            width: 0%;
+            transition: width 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* Trace Logs */
+        .trace-observations-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            list-style: none;
+        }
+
+        .trace-observations-list li {
+            font-size: 13px;
+            display: flex;
+            gap: 10px;
+            line-height: 1.4;
+        }
+
+        .trace-observations-list li::before {
+            content: "✓";
+            color: var(--accent-green);
+            font-weight: bold;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            backdrop-filter: blur(12px);
+        }
+
+        .stat-num {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin: 6px 0;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Confusion Matrix Styling */
+        .confusion-matrix-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 12px;
+        }
+
+        .confusion-matrix-table th, .confusion-matrix-table td {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid var(--glass-border);
+        }
+
+        .confusion-matrix-table th {
+            background: rgba(255, 255, 255, 0.02);
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .matrix-cell-match {
+            background: rgba(16, 172, 132, 0.1);
+            font-weight: 700;
+            color: var(--accent-green);
+        }
+
+        .matrix-cell-empty {
+            color: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Helper Styles */
+        .loader {
+            border: 3px solid rgba(255, 255, 255, 0.05);
+            border-top: 3px solid var(--accent-blue);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .collapsible-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .collapsible-content {
+            margin-top: 20px;
+            display: none;
+        }
+
+        .collapsible-content.expanded {
+            display: block;
+        }
+
+        .chevron-icon {
+            transition: transform 0.2s;
+        }
+
+        .expanded .chevron-icon {
+            transform: rotate(180deg);
+        }
+
+        .justification-block {
+            font-size: 13px;
+            color: var(--text-primary);
+            line-height: 1.5;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            white-space: pre-line;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="logo-section">
+            <h1>🏆 VisionVerify</h1>
+            <p>Auditable Claim Verification Engine</p>
+        </div>
+        <div style="display: flex; gap: 15px; align-items: center;">
+            <div class="mode-indicator">
+                <span class="indicator-dot"></span>
+                <span>Synthetic Validation Mode (Offline)</span>
+            </div>
+            <button onclick="downloadCSV()" class="btn-evaluate-all" style="padding: 8px 16px; font-size: 13px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border);">
+                📥 Export CSV
+            </button>
+        </div>
+    </header>
+
+    <!-- App Main Layout -->
+    <div class="app-container">
+        
+        <!-- Sidebar: Claims List -->
+        <div class="sidebar">
+            <button onclick="runBulkEvaluation()" class="btn-evaluate-all" id="btn-bulk">
+                ⚡ Run Bulk Evaluation
+            </button>
+            
+            <div class="section-title" style="margin-top: 10px;">Claims Input</div>
+            <div class="claims-list" id="claims-list-container">
+                <!-- Loaded claims will populate here -->
+                <div class="loader" style="margin-top: 40px;"></div>
+            </div>
+        </div>
+
+        <!-- Main Panel: Claim Inspector & Stepper -->
+        <div class="main-panel">
+            
+            <!-- Default Placeholder when no claim selected -->
+            <div id="inspector-placeholder" class="inspector-placeholder">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                </svg>
+                <h2>Claim Inspector</h2>
+                <p>Select any insurance claim from the sidebar to review its visual evidence trace.</p>
+            </div>
+
+            <!-- Claim Verification Detail Grid -->
+            <div id="claim-inspector-content" style="display: none;">
+                
+                <!-- Claim Title header -->
+                <div class="card card-header-verify">
+                    <div>
+                        <div class="claim-title-text" id="claim-title-id">Claim ID: C001</div>
+                        <div class="claim-meta-sub">
+                            <span>User ID: <strong id="meta-user-id" style="color: var(--text-primary);">U101</strong></span>
+                            <span>Risk History: <strong id="meta-user-history" style="color: var(--text-primary);">Low</strong></span>
+                        </div>
+                    </div>
+                    <div id="decision-badge-container">
+                        <span class="status-badge status-supported" id="decision-final-badge">Supported</span>
+                    </div>
+                </div>
+
+                <!-- 6-Step Stepper -->
+                <div class="stepper-container">
+                    <div class="step-node active" id="step-1" onclick="showStep(1)">
+                        <div class="step-num">Step 1</div>
+                        <div class="step-name">Claim Extraction</div>
+                    </div>
+                    <div class="step-node" id="step-2" onclick="showStep(2)">
+                        <div class="step-num">Step 2</div>
+                        <div class="step-name">Vision Analysis</div>
+                    </div>
+                    <div class="step-node" id="step-3" onclick="showStep(3)">
+                        <div class="step-num">Step 3</div>
+                        <div class="step-name">Sufficiency Check</div>
+                    </div>
+                    <div class="step-node" id="step-4" onclick="showStep(4)">
+                        <div class="step-num">Step 4</div>
+                        <div class="step-name">Claim Matching</div>
+                    </div>
+                    <div class="step-node" id="step-5" onclick="showStep(5)">
+                        <div class="step-num">Step 5</div>
+                        <div class="step-name">Decision</div>
+                    </div>
+                    <div class="step-node" id="step-6" onclick="showStep(6)">
+                        <div class="step-num">Step 6</div>
+                        <div class="step-name">Evidence Trace</div>
+                    </div>
+                </div>
+
+                <!-- Interactive Step Details Cards -->
+                <div class="inspector-grid">
+                    
+                    <!-- Left: Selected Step Card details -->
+                    <div>
+                        <!-- Step 1 Details Card -->
+                        <div class="card step-detail-card" id="step-detail-1">
+                            <h3 style="font-size: 16px; font-weight: 600; border-bottom: 1px solid var(--glass-border); padding-bottom: 12px; margin-bottom: 15px;">
+                                🔍 Step 1: Claim Extraction Details
+                            </h3>
+                            <div class="step-details-grid">
+                                <div class="detail-row">
+                                    <span class="detail-label">Claim Text Description</span>
+                                    <span class="detail-value" id="s1-claim-text" style="color: var(--text-primary); text-align: left; max-width: 70%;">Rear bumper has a crack from being hit</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Extracted Affected Part</span>
+                                    <span class="detail-value" id="s1-affected-part" style="color: var(--accent-blue);">rear_bumper</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Extracted Damage Type</span>
+                                    <span class="detail-value" id="s1-damage-type" style="color: var(--accent-blue);">crack</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Claimed Severity</span>
+                                    <span class="detail-value" id="s1-severity">medium</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 Details Card -->
+                        <div class="card step-detail-card" id="step-detail-2" style="display: none;">
+                            <h3 style="font-size: 16px; font-weight: 600; border-bottom: 1px solid var(--glass-border); padding-bottom: 12px; margin-bottom: 15px;">
+                                📷 Step 2: Visual Image Analysis
+                            </h3>
+                            <p class="detail-label" style="margin-bottom: 10px;">Visual descriptions parsed from model outputs:</p>
+                            <div class="image-viewer-grid" id="s2-image-grid">
+                                <!-- Image analysis cards populate dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Step 3 Details Card -->
+                        <div class="card step-detail-card" id="step-detail-3" style="display: none;">
+                            <h3 style="font-size: 16px; font-weight: 600; border-bottom: 1px solid var(--glass-border); padding-bottom: 12px; margin-bottom: 15px;">
+                                ⚖ Step 3: Evidence Sufficiency Assessment
+                            </h3>
+                            <div class="step-details-grid">
+                                <div class="detail-row">
+                                    <span class="detail-label">Evidence Requirement Definition</span>
+                                    <span class="detail-value" id="s3-evidence-req" style="color: var(--text-primary); max-width: 60%; text-align: right;">Clear bumper images</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Sufficiency Verification Status</span>
+                                    <span class="detail-value" id="s3-sufficiency-status">PASS</span>
+                                </div>
+                                <div class="detail-row" style="border: none;">
+                                    <span class="detail-label" style="display: block; margin-bottom: 6px;">Evaluation Log Reason</span>
+                                    <span class="justification-block" id="s3-sufficiency-reason" style="width: 100%; text-align: left; margin-top: 10px;">
+                                        Images contain clear visibility and adequate coverage of the claimed part.
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 Details Card -->
+                        <div class="card step-detail-card" id="step-detail-4" style="display: none;">
+                            <h3 style="font-size: 16px; font-weight: 600; border-bottom: 1px solid var(--glass-border); padding-bottom: 12px; margin-bottom: 15px;">
+                                🤝 Step 4: Semantic Claim-Image Matching
+                            </h3>
+                            <div class="step-details-grid">
+                                <div class="detail-row">
+                                    <span class="detail-label">Part Match Category</span>
+                                    <span class="detail-value" id="s4-match-type" style="color: var(--accent-blue);">EXACT</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Confidence Level</span>
+                                    <span class="detail-value" id="s4-confidence-level" style="font-weight: 600; color: var(--accent-green);">High</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Decision Certainty (Confidence)</span>
+                                    <span class="detail-value" id="s4-confidence" style="font-size: 16px; font-weight: 700; color: var(--accent-blue);">0.95</span>
+                                </div>
+                            </div>
+                            <div style="margin-top: 20px;">
+                                <h4 style="font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-bottom: 10px;">Confidence Score Factor Decomposition:</h4>
+                                <div class="factors-container">
+                                    <div class="factor-item">
+                                        <div class="factor-header">
+                                            <span>Image Quality Factor</span>
+                                            <span id="factor-quality-val">100%</span>
+                                        </div>
+                                        <div class="factor-bar-bg">
+                                            <div class="factor-bar-fill" id="factor-quality-bar"></div>
+                                        </div>
+                                    </div>
+                                    <div class="factor-item">
+                                        <div class="factor-header">
+                                            <span>Coverage Factor</span>
+                                            <span id="factor-coverage-val">100%</span>
+                                        </div>
+                                        <div class="factor-bar-bg">
+                                            <div class="factor-bar-fill" id="factor-coverage-bar"></div>
+                                        </div>
+                                    </div>
+                                    <div class="factor-item">
+                                        <div class="factor-header">
+                                            <span>Semantic Match Factor</span>
+                                            <span id="factor-match-val">100%</span>
+                                        </div>
+                                        <div class="factor-bar-bg">
+                                            <div class="factor-bar-fill" id="factor-match-bar"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 5 Details Card -->
+                        <div class="card step-detail-card" id="step-detail-5" style="display: none;">
+                            <h3 style="font-size: 16px; font-weight: 600; border-bottom: 1px solid var(--glass-border); padding-bottom: 12px; margin-bottom: 15px;">
+                                🏛 Step 5: Decision Synthesis
+                            </h3>
+                            <div class="step-details-grid">
+                                <div class="detail-row">
+                                    <span class="detail-label">Final Audit Status</span>
+                                    <span class="detail-value" id="s5-status-val" style="font-weight: 700; font-size: 15px;">SUPPORTED</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Automated System Action</span>
+                                    <span class="detail-value" id="s5-action-val">Approved</span>
+                                </div>
+                            </div>
+                            <p style="font-size: 12px; color: var(--text-secondary); margin-top: 20px; line-height: 1.4;">
+                                ⚠️ <strong>Deterministic Decision Rules Applied:</strong><br>
+                                - If Sufficiency Check is failed, output is NOT_ENOUGH_INFORMATION.<br>
+                                - If Claim-Image is SUPPORTED_MATCH, status is SUPPORTED.<br>
+                                - If Claim-Image is CONTRADICTED_MATCH, status is CONTRADICTED.<br>
+                                - Otherwise, output is NOT_ENOUGH_INFORMATION for manual verification.
+                            </p>
+                        </div>
+
+                        <!-- Step 6 Details Card -->
+                        <div class="card step-detail-card" id="step-detail-6" style="display: none;">
+                            <h3 style="font-size: 16px; font-weight: 600; border-bottom: 1px solid var(--glass-border); padding-bottom: 12px; margin-bottom: 15px;">
+                                🧾 Step 6: Supporting Evidence Trace (CSV Justification)
+                            </h3>
+                            <div style="display: flex; flex-direction: column; gap: 20px;">
+                                <div>
+                                    <h4 style="font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px;">Audit Trail Observations:</h4>
+                                    <ul class="trace-observations-list" id="s6-observations">
+                                        <!-- Observations list populated dynamically -->
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 style="font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px;">Final CSV Justification String:</h4>
+                                    <div class="justification-block" id="s6-justification-string">
+                                        Justification content...
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Overview Panel of Active Claim -->
+                    <div style="display: flex; flex-direction: column; gap: 20px;">
+                        <div class="card" style="padding: 20px;">
+                            <h3 style="font-size: 14px; font-weight: 600; color: var(--text-secondary); margin-bottom: 15px; text-transform: uppercase; letter-spacing: 0.5px;">Claim Information</h3>
+                            <div class="step-details-grid">
+                                <div class="detail-row">
+                                    <span class="detail-value" id="overview-claim-desc" style="text-align: left; font-size: 13px; color: var(--text-primary); line-height: 1.4;">
+                                        Rear bumper crack description...
+                                    </span>
+                                </div>
+                                <div class="detail-row" style="border: none;">
+                                    <span class="detail-label" style="font-size: 12px;">Submitted Images:</span>
+                                    <div id="overview-images-list" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;">
+                                        <!-- Image badges -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Collapsible Bulk Evaluation Metrics Dashboard -->
+            <div class="card" style="padding: 20px;" id="metrics-card">
+                <div class="collapsible-header" onclick="toggleMetrics()">
+                    <h3 style="font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 10px;">
+                        📈 Pipeline Evaluation Metrics Dashboard
+                    </h3>
+                    <svg class="chevron-icon" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="stroke-width: 2;">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                    </svg>
+                </div>
+                <div class="collapsible-content" id="metrics-content">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-label">Total Claims Evaluated</div>
+                            <div class="stat-num" id="stat-total">10</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Pipeline Accuracy</div>
+                            <div class="stat-num" id="stat-accuracy">100.00%</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Avg Decision Confidence</div>
+                            <div class="stat-num" id="stat-confidence">1.00</div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 24px;">
+                        <h4 style="font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-bottom: 10px;">Confusion Matrix (Ground Truth vs Predicted):</h4>
+                        <table class="confusion-matrix-table">
+                            <thead>
+                                <tr>
+                                    <th style="text-align: left;">Expected / Predicted</th>
+                                    <th>SUPPORTED</th>
+                                    <th>CONTRADICTED</th>
+                                    <th>NOT_ENOUGH_INFO</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="text-align: left; font-weight: 600;">SUPPORTED</td>
+                                    <td class="matrix-cell-match" id="cm-s-s">4</td>
+                                    <td class="matrix-cell-empty" id="cm-s-c">0</td>
+                                    <td class="matrix-cell-empty" id="cm-s-n">0</td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: left; font-weight: 600;">CONTRADICTED</td>
+                                    <td class="matrix-cell-empty" id="cm-c-s">0</td>
+                                    <td class="matrix-cell-match" id="cm-c-c">3</td>
+                                    <td class="matrix-cell-empty" id="cm-c-n">0</td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: left; font-weight: 600;">NOT_ENOUGH_INFO</td>
+                                    <td class="matrix-cell-empty" id="cm-n-s">0</td>
+                                    <td class="matrix-cell-empty" id="cm-n-c">0</td>
+                                    <td class="matrix-cell-match" id="cm-n-n">3</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p style="font-size: 11px; color: var(--text-secondary); margin-top: 15px; text-align: center;">
+                        * Accuracy measures the engine's match rate against manually labeled expected statuses on synthetic test cases.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JS Logic -->
+    <script>
+        let allClaims = [];
+        let activeClaimId = null;
+        let activeTrace = null;
+        let activeStep = 1;
+
+        // On Page Load
+        document.addEventListener("DOMContentLoaded", () => {
+            loadClaimsList();
+            // Run initial evaluate to populate metrics dashboard
+            runBulkEvaluation(false);
+        });
+
+        // Toggle metrics collapsible
+        function toggleMetrics() {
+            const content = document.getElementById("metrics-content");
+            const card = document.getElementById("metrics-card");
+            content.classList.toggle("expanded");
+            card.classList.toggle("expanded");
+        }
+
+        // Load list of claims
+        function loadClaimsList() {
+            fetch("/api/claims")
+                .then(res => res.json())
+                .then(data => {
+                    allClaims = data;
+                    const container = document.getElementById("claims-list-container");
+                    container.innerHTML = "";
+
+                    if (allClaims.length === 0) {
+                        container.innerHTML = "<p style='color:var(--text-secondary); font-size:13px;'>No claims found.</p>";
+                        return;
+                    }
+
+                    allClaims.forEach(c => {
+                        const card = document.createElement("div");
+                        card.className = "claim-card";
+                        card.id = `claim-card-${c.claim_id}`;
+                        card.onclick = () => selectClaim(c.claim_id);
+
+                        const claimStatus = (c.claim_status || c.expected_status || "UNKNOWN").toUpperCase();
+                        const statusBadgeClass = claimStatus === "SUPPORTED" ? "status-supported" : 
+                                                 claimStatus === "CONTRADICTED" ? "status-contradicted" : "status-noi";
+                        
+                        card.innerHTML = `
+                            <div class="claim-header">
+                                <span class="claim-id">${c.claim_id}</span>
+                                <span class="status-badge ${statusBadgeClass}">${claimStatus.replace(/_/g, ' ')}</span>
+                            </div>
+                            <p class="claim-desc">${c.user_claim}</p>
+                        `;
+                        container.appendChild(card);
+                    });
+                })
+                .catch(err => {
+                    console.error("Error loading claims list:", err);
+                });
+        }
+
+        // Run bulk evaluation
+        function runBulkEvaluation(interactive = true) {
+            const btn = document.getElementById("btn-bulk");
+            if (interactive) {
+                btn.innerText = "⏳ Evaluating...";
+                btn.disabled = true;
+            }
+
+            fetch("/api/evaluate", { method: "POST" })
+                .then(res => res.json())
+                .then(data => {
+                    if (interactive) {
+                        btn.innerText = "⚡ Run Bulk Evaluation";
+                        btn.disabled = false;
+                        // Expand metrics panel when run manually
+                        const content = document.getElementById("metrics-content");
+                        const card = document.getElementById("metrics-card");
+                        content.classList.add("expanded");
+                        card.classList.add("expanded");
+                    }
+
+                    // Update stats
+                    document.getElementById("stat-total").innerText = data.total;
+                    document.getElementById("stat-accuracy").innerText = `${data.accuracy}%`;
+                    document.getElementById("stat-confidence").innerText = data.average_confidence;
+
+                    // Update confusion matrix cells
+                    const cm = data.confusion_matrix;
+                    document.getElementById("cm-s-s").innerText = cm.SUPPORTED.SUPPORTED;
+                    document.getElementById("cm-s-c").innerText = cm.SUPPORTED.CONTRADICTED;
+                    document.getElementById("cm-s-n").innerText = cm.SUPPORTED.NOT_ENOUGH_INFORMATION;
+
+                    document.getElementById("cm-c-s").innerText = cm.CONTRADICTED.SUPPORTED;
+                    document.getElementById("cm-c-c").innerText = cm.CONTRADICTED.CONTRADICTED;
+                    document.getElementById("cm-c-n").innerText = cm.CONTRADICTED.NOT_ENOUGH_INFORMATION;
+
+                    document.getElementById("cm-n-s").innerText = cm.NOT_ENOUGH_INFORMATION.SUPPORTED;
+                    document.getElementById("cm-n-c").innerText = cm.NOT_ENOUGH_INFORMATION.CONTRADICTED;
+                    document.getElementById("cm-n-n").innerText = cm.NOT_ENOUGH_INFORMATION.NOT_ENOUGH_INFORMATION;
+                })
+                .catch(err => {
+                    console.error("Bulk evaluation failed:", err);
+                    if (interactive) {
+                        btn.innerText = "⚡ Run Bulk Evaluation";
+                        btn.disabled = false;
+                    }
+                });
+        }
+
+        // Select a claim to inspect
+        function selectClaim(claimId) {
+            // Remove active classes
+            document.querySelectorAll(".claim-card").forEach(c => c.classList.remove("active"));
+            
+            // Add active class
+            const activeCard = document.getElementById(`claim-card-${claimId}`);
+            if (activeCard) activeCard.classList.add("active");
+
+            // Hide placeholder and show inspector content
+            document.getElementById("inspector-placeholder").style.display = "none";
+            const contentPanel = document.getElementById("claim-inspector-content");
+            contentPanel.style.display = "block";
+            
+            activeClaimId = claimId;
+
+            // Trigger verify API
+            fetch("/api/verify", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ claim_id: claimId })
+            })
+            .then(res => res.json())
+            .then(trace => {
+                activeTrace = trace;
+                renderInspectorDetails();
+            })
+            .catch(err => {
+                console.error("Verification failed:", err);
+            });
+        }
+
+        // Render details from verify trace API
+        function renderInspectorDetails() {
+            if (!activeTrace) return;
+
+            // 1. Title section
+            document.getElementById("claim-title-id").innerText = `Claim ID: ${activeTrace.claim_id}`;
+            document.getElementById("meta-user-id").innerText = activeTrace.user_id;
+            document.getElementById("meta-user-history").innerText = activeTrace.user_history;
+            
+            // 2. Decision Badge
+            const status = (activeTrace.decision.claim_status || "UNKNOWN").toUpperCase();
+            const badgeContainer = document.getElementById("decision-badge-container");
+            const badgeClass = status === "SUPPORTED" ? "status-supported" : 
+                              status === "CONTRADICTED" ? "status-contradicted" : "status-noi";
+            badgeContainer.innerHTML = `<span class="status-badge ${badgeClass}">${status.replace(/_/g, ' ')}</span>`;
+
+            // 3. Step 1 (Extraction)
+            document.getElementById("s1-claim-text").innerText = activeTrace.user_claim;
+            document.getElementById("s1-affected-part").innerText = activeTrace.claim_extraction.object_part || activeTrace.claim_extraction.affected_part || "unknown";
+            document.getElementById("s1-damage-type").innerText = activeTrace.claim_extraction.issue_type || activeTrace.claim_extraction.damage_type || "unknown";
+            document.getElementById("s1-severity").innerText = activeTrace.claim_extraction.severity;
+
+            // 4. Step 2 (Vision)
+            const imgGrid = document.getElementById("s2-image-grid");
+            imgGrid.innerHTML = "";
+            activeTrace.vision_analysis.forEach(a => {
+                const imgCard = document.createElement("div");
+                imgCard.className = "image-card";
+                imgCard.innerHTML = `
+                    <img src="/images/${a.image}" alt="${a.image}">
+                    <div class="image-card-footer">
+                        <span>Part: <strong>${a.visible_parts.join(', ') || 'none'}</strong></span>
+                        <span class="status-badge ${a.image_clarity === 'good' ? 'status-supported' : 'status-noi'}">${a.image_clarity}</span>
+                    </div>
+                `;
+                imgGrid.appendChild(imgCard);
+            });
+
+            // 5. Step 3 (Sufficiency)
+            const sufficient = activeTrace.evidence_sufficiency.sufficient;
+            const sufficiencyVal = document.getElementById("s3-sufficiency-status");
+            sufficiencyVal.innerText = sufficient ? "PASS" : "FAIL";
+            sufficiencyVal.className = "detail-value " + (sufficient ? "status-supported" : "status-contradicted");
+            document.getElementById("s3-evidence-req").innerText = activeTrace.evidence_req;
+            document.getElementById("s3-sufficiency-reason").innerText = activeTrace.evidence_sufficiency.reason;
+
+            // 6. Step 4 (Matching)
+            document.getElementById("s4-match-type").innerText = activeTrace.matching.match_type.replace(/_/g, ' ');
+            const conf = activeTrace.decision.confidence;
+            document.getElementById("s4-confidence").innerText = conf !== null ? conf.toFixed(2) : "N/A";
+            
+            const confLevel = activeTrace.decision.confidence_level || "N/A";
+            const confLevelEl = document.getElementById("s4-confidence-level");
+            confLevelEl.innerText = confLevel;
+            confLevelEl.className = "detail-value " + (confLevel === "High" ? "status-supported" : 
+                                                       confLevel === "Medium" ? "status-noi" : "status-contradicted");
+            
+            // Factors
+            const factors = activeTrace.matching.factors;
+            if (factors) {
+                // Fill factor quality
+                document.getElementById("factor-quality-val").innerText = `${Math.round(factors.image_quality * 100)}%`;
+                document.getElementById("factor-quality-bar").style.width = `${factors.image_quality * 100}%`;
+                
+                // Fill factor coverage
+                document.getElementById("factor-coverage-val").innerText = `${Math.round(factors.coverage * 100)}%`;
+                document.getElementById("factor-coverage-bar").style.width = `${factors.coverage * 100}%`;
+                
+                // Fill factor match
+                document.getElementById("factor-match-val").innerText = `${Math.round(factors.claim_match * 100)}%`;
+                document.getElementById("factor-match-bar").style.width = `${factors.claim_match * 100}%`;
+            }
+
+            // 7. Step 5 (Decision Synthesis)
+            const decisionStatusVal = document.getElementById("s5-status-val");
+            decisionStatusVal.innerText = status;
+            decisionStatusVal.className = "detail-value " + (status === "SUPPORTED" ? "status-supported" : 
+                                                             status === "CONTRADICTED" ? "status-contradicted" : "status-noi");
+            
+            document.getElementById("s5-action-val").innerText = status === "SUPPORTED" ? "Approve Claim Payment" : 
+                                                                  status === "CONTRADICTED" ? "Deny Claim Payment" : 
+                                                                  "Route to Auditor for Manual Review";
+
+            // 8. Step 6 (Evidence Trace)
+            const obsContainer = document.getElementById("s6-observations");
+            obsContainer.innerHTML = "";
+            activeTrace.evidence_trace.observations.forEach(o => {
+                const li = document.createElement("li");
+                li.innerText = o;
+                obsContainer.appendChild(li);
+            });
+
+            // Reconstruct the 14-column CSV justification format
+            const justificationText = 
+                `DECISION: ${status}\n\n` +
+                `CONFIDENCE LEVEL: ${activeTrace.decision.confidence_level || 'N/A'}\n\n` +
+                `REASONING: ${activeTrace.evidence_trace.decision_reasoning}\n\n` +
+                `OBSERVATIONS: ${activeTrace.evidence_trace.observations.join('; ')}\n\n` +
+                `CONFIDENCE FACTORS: image_quality=${factors ? factors.image_quality : 'N/A'}, ` +
+                `coverage=${factors ? factors.coverage : 'N/A'}, claim_match=${factors ? factors.claim_match : 'N/A'}`;
+                
+            document.getElementById("s6-justification-string").innerText = justificationText;
+
+            // Overview cards
+            document.getElementById("overview-claim-desc").innerText = activeTrace.user_claim;
+            const overviewImagesList = document.getElementById("overview-images-list");
+            overviewImagesList.innerHTML = "";
+            activeTrace.images.forEach(img => {
+                const badge = document.createElement("span");
+                badge.className = "status-badge";
+                badge.style.background = "rgba(255,255,255,0.05)";
+                badge.style.color = "var(--text-primary)";
+                badge.style.border = "1px solid var(--glass-border)";
+                badge.innerText = img;
+                overviewImagesList.appendChild(badge);
+            });
+
+            // Visual Stepper highlights
+            updateStepperHighlights(status);
+            
+            // Show active step
+            showStep(activeStep);
+        }
+
+        // Highlight visual stepper nodes depending on status
+        function updateStepperHighlights(status) {
+            // Step 1: Claim Extraction always green (completed)
+            // Step 2: Vision Analysis always green
+            setStepNodeStatus(1, "completed");
+            setStepNodeStatus(2, "completed");
+
+            // Step 3: Sufficiency Check
+            const sufficient = activeTrace.evidence_sufficiency.sufficient;
+            setStepNodeStatus(3, sufficient ? "completed" : "completed"); // Mark as completed either way
+
+            // Step 4: Claim Matching
+            if (sufficient) {
+                setStepNodeStatus(4, "completed");
+            } else {
+                setStepNodeStatus(4, "active"); // Skipped or active
+            }
+
+            // Step 5: Decision
+            setStepNodeStatus(5, "completed");
+
+            // Step 6: Evidence Trace
+            setStepNodeStatus(6, "completed");
+        }
+
+        function setStepNodeStatus(stepNum, statusClass) {
+            const el = document.getElementById(`step-${stepNum}`);
+            if (el) {
+                el.classList.remove("active", "completed");
+                el.classList.add(statusClass);
+            }
+        }
+
+        // Show details panel of specific step index
+        function showStep(stepNum) {
+            activeStep = stepNum;
+            
+            // Highlight step nodes active style
+            for (let i = 1; i <= 6; i++) {
+                const node = document.getElementById(`step-${i}`);
+                if (node) {
+                    node.classList.remove("active");
+                }
+            }
+            const activeNode = document.getElementById(`step-${stepNum}`);
+            if (activeNode) activeNode.classList.add("active");
+
+            // Toggle detail card displays
+            document.querySelectorAll(".step-detail-card").forEach(c => c.style.display = "none");
+            const targetCard = document.getElementById(`step-detail-${stepNum}`);
+            if (targetCard) targetCard.style.display = "block";
+        }
+
+        // Trigger CSV download
+        function downloadCSV() {
+            window.location.href = "/api/download-csv";
+        }
+    </script>
+</body>
+</html>

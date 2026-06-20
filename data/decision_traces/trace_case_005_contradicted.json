@@ -1,0 +1,95 @@
+{
+    "claim_id": "Case_005",
+    "user_id": "user_005",
+    "user_claim": "Customer: I want to file this as bumper damage. | Support: Can you tell me what happened? | Customer: The car was tapped from behind and now the back looks damaged. | Support: Are you asking for review of the rear side? | Customer: Yes, the back bumper. It looks pretty bad to me, so I uploaded both photos.",
+    "claim_object": "car",
+    "images": [
+        "sample/case_005/img_1.jpg",
+        "sample/case_005/img_2.jpg"
+    ],
+    "user_history": "Several exaggerated vehicle damage claims in recent history",
+    "evidence_req": "The claimed car panel or bumper should be visible from an angle where surface marks or deformation can be assessed.",
+    "claim_extraction": {
+        "issue_type": "broken_part",
+        "object_part": "rear_bumper",
+        "severity": "high"
+    },
+    "vision_analysis": [
+        {
+            "image": "sample/case_005/img_1.jpg",
+            "image_clarity": "good",
+            "visible_parts": [
+                "rear_bumper"
+            ],
+            "visible_issues": [
+                "scratch"
+            ],
+            "damage_extent": "low",
+            "coverage_adequate": true,
+            "text_instruction_present": false,
+            "non_original_image": false
+        },
+        {
+            "image": "sample/case_005/img_2.jpg",
+            "image_clarity": "good",
+            "visible_parts": [
+                "rear_bumper"
+            ],
+            "visible_issues": [
+                "scratch"
+            ],
+            "damage_extent": "low",
+            "coverage_adequate": true,
+            "text_instruction_present": false,
+            "non_original_image": false
+        }
+    ],
+    "evidence_sufficiency": {
+        "sufficient": true,
+        "reason": "The claimed part is visible, but the damage is minor, contradicting the severe claim.",
+        "all_poor": false,
+        "has_wrong_object": false,
+        "part_visible_idx": 0
+    },
+    "matching": {
+        "match_type": "CONTRADICTED_MATCH",
+        "confidence": 0.95,
+        "factors": {
+            "image_quality": 1.0,
+            "coverage": 1.0,
+            "claim_match": 0.9
+        }
+    },
+    "decision": {
+        "claim_status": "contradicted",
+        "confidence": 0.95,
+        "confidence_level": "High",
+        "confidence_factors": {
+            "image_quality": 1.0,
+            "coverage": 1.0,
+            "claim_match": 0.9
+        }
+    },
+    "evidence_trace": {
+        "observations": [
+            "Image sample/case_005/img_1.jpg: Captured with good clarity, showing rear_bumper.",
+            "Image sample/case_005/img_2.jpg: Captured with good clarity, showing rear_bumper.",
+            "Claimed part 'rear bumper' is visible in images, but shows no signs of 'broken part' damage.",
+            "Actual visible damage is 'scratch', contradicting the claim.",
+            "Auditor Alert: User history contains context (Several exaggerated vehicle damage claims in recent history)."
+        ],
+        "supporting_images": [
+            "sample/case_005/img_1.jpg"
+        ],
+        "decision_reasoning": "The claims verification engine contradicts this claim. The claimed part is visible, but the damage is minor, contradicting the severe claim. User history risk: Several exaggerated vehicle damage claims in recent history."
+    },
+    "evidence_standard_met": "true",
+    "evidence_standard_met_reason": "The claimed part is visible, but the damage is minor, contradicting the severe claim.",
+    "risk_flags": "claim_mismatch;user_history_risk;manual_review_required",
+    "issue_type": "scratch",
+    "object_part": "rear_bumper",
+    "claim_status_justification": "The claims verification engine contradicts this claim. The claimed part is visible, but the damage is minor, contradicting the severe claim. User history risk: Several exaggerated vehicle damage claims in recent history.",
+    "supporting_image_ids": "img_1",
+    "valid_image": "true",
+    "severity": "low"
+}

@@ -1,0 +1,324 @@
+{
+    "sample/case_001/img_1.jpg": {
+        "image_clarity": "good",
+        "visible_parts": [
+            "rear_bumper"
+        ],
+        "visible_issues": [
+            "dent"
+        ],
+        "damage_extent": "medium",
+        "coverage_adequate": true
+    },
+    "sample/case_002/img_1.jpg": {
+        "image_clarity": "good",
+        "visible_parts": [
+            "front_bumper"
+        ],
+        "visible_issues": [
+            "broken_part"
+        ],
+        "damage_extent": "high",
+        "coverage_adequate": false
+    },
+    "sample/case_002/img_2.jpg": {
+        "image_clarity": "good",
+        "visible_parts": [
+            "wrong_object"
+        ],
+        "visible_issues": [
+            "none"
+        ],
+        "damage_extent": "none",
+        "coverage_adequate": false
+    },
+    "sample/case_003/img_1.jpg": {
+        "image_clarity": "good",
+        "visible_parts": [
+            "windshield"
+        ],
+        "visible_issues": [
+            "crack"
+        ],
+        "damage_extent": "medium",
+        "coverage_adequate": true
+    },
+    "sample/case_003/img_2.jpg": {
+        "image_clarity": "good",
+        "visible_parts": [
+            "windshield"
+        ],
+        "visible_issues": [
+            "none"
+        ],
+        "damage_extent": "none",
+        "coverage_adequate": true
+    },
+    "sample/case_004/img_1.jpg": {
+        "image_clarity": "good",
+        "visible_parts": [
+            "side_mirror"
+        ],
+        "visible_issues": [
+            "broken_part"
+        ],
+        "damage_extent": "medium",
+        "coverage_adequate": true
+    },
+    "sample/case_005/img_1.jpg": {
+        "image_clarity": "good",
+        "visible_parts": [
+            "rear_bumper"
+        ],
+        "visible_issues": [
+            "scratch"
+        ],
+        "damage_extent": "low",
+        "coverage_adequate": true
+    },
+    "sample/case_005/img_2.jpg": {
+        "image_clarity": "good",
+        "visible_parts": [
+            "rear_bumper"
+        ],
+        "visible_issues": [
+            "scratch"
+        ],
+        "damage_extent": "low",
+        "coverage_adequate": true
+    },
+    "sample/case_006/img_1.jpg": {
+        "image_clarity": "good",
+        "visible_parts": [
+            "body"
+        ],
+        "visible_issues": [
+            "none"
+        ],
+        "damage_extent": "none",
+        "coverage_adequate": false
+    },
+    "sample/case_007/img_1.jpg": {
+        "image_clarity": "poor",
+        "visible_parts": [
+            "door"
+        ],
+        "visible_issues": [
+            "none"
+        ],
+        "damage_extent": "none",
+        "coverage_adequate": false
+    },
+    "sample/case_007/img_2.jpg": {
+        "image_clarity": "good",
+        "visible_parts": [
+            "door"
+        ],
+        "visible_issues": [
+            "dent"
+        ],
+        "damage_extent": "medium",
+        "coverage_adequate": true
+    },
+    "sample/case_008/img_1.jpg": {
+        "image_clarity": "good",
+        "visible_parts": [
+            "front_bumper"
+        ],
+        "visible_issues": [
+            "broken_part"
+        ],
+        "damage_extent": "high",
+        "coverage_adequate": true,
+        "non_original_image": true
+    },
+    "sample/case_009/img_1.jpg": {
+        "image_clarity": "good",
+        "visible_parts": [
+            "screen"
+        ],
+        "visible_issues": [
+            "crack"
+        ],
+        "damage_extent": "medium",
+        "coverage_adequate": true
+    },
+    "sample/case_010/img_1.jpg": {
+        "image_clarity": "good",
+        "visible_parts": [
+            "hinge"
+        ],
+        "visible_issues": [
+            "broken_part"
+        ],
+        "damage_extent": "medium",
+        "coverage_adequate": true
+    },
+    "sample/case_010/img_2.jpg": {
+        "image_clarity": "good",
+        "visible_parts": [
+            "body"
+        ],
+        "visible_issues": [
+            "none"
+        ],
+        "damage_extent": "none",
+        "coverage_adequate": true
+    },
+    "sample/case_011/img_1.jpg": {
+        "image_clarity": "good",
+        "visible_parts": [
+            "keyboard"
+        ],
+        "visible_issues": [
+            "stain"
+        ],
+        "damage_extent": "medium",
+        "coverage_adequate": true
+    },
+    "sample/case_012/img_1.jpg": {
+        "image_clarity": "good",
+        "visible_parts": [
+            "body"
+        ],
+        "visible_issues": [
+            "none"
+        ],
+        "damage_extent": "none",
+        "coverage_adequate": true
+    },
+    "sample/case_012/img_2.jpg": {
+        "image_clarity": "good",
+        "visible_parts": [
+            "corner"
+        ],
+        "visible_issues": [
+            "dent"
+        ],
+        "damage_extent": "low",
+        "coverage_adequate": true
+    },
+    "sample/case_013/img_1.jpg": {
+        "image_clarity": "good",
+        "visible_parts": [
+            "screen"
+        ],
+        "visible_issues": [
+            "crack"
+        ],
+        "damage_extent": "medium",
+        "coverage_adequate": true
+    },
+    "sample/case_014/img_1.jpg": {
+        "image_clarity": "good",
+        "visible_parts": [
+            "trackpad"
+        ],
+        "visible_issues": [
+            "none"
+        ],
+        "damage_extent": "none",
+        "coverage_adequate": true
+    },
+    "sample/case_015/img_1.jpg": {
+        "image_clarity": "good",
+        "visible_parts": [
+            "package_corner"
+        ],
+        "visible_issues": [
+            "crushed_packaging"
+        ],
+        "damage_extent": "medium",
+        "coverage_adequate": true
+    },
+    "sample/case_016/img_1.jpg": {
+        "image_clarity": "good",
+        "visible_parts": [
+            "seal"
+        ],
+        "visible_issues": [
+            "torn_packaging"
+        ],
+        "damage_extent": "medium",
+        "coverage_adequate": true
+    },
+    "sample/case_016/img_2.jpg": {
+        "image_clarity": "good",
+        "visible_parts": [
+            "box"
+        ],
+        "visible_issues": [
+            "none"
+        ],
+        "damage_extent": "none",
+        "coverage_adequate": true
+    },
+    "sample/case_017/img_1.jpg": {
+        "image_clarity": "good",
+        "visible_parts": [
+            "package_side"
+        ],
+        "visible_issues": [
+            "water_damage"
+        ],
+        "damage_extent": "medium",
+        "coverage_adequate": true
+    },
+    "sample/case_018/img_1.jpg": {
+        "image_clarity": "good",
+        "visible_parts": [
+            "box"
+        ],
+        "visible_issues": [
+            "none"
+        ],
+        "damage_extent": "none",
+        "coverage_adequate": false
+    },
+    "sample/case_018/img_2.jpg": {
+        "image_clarity": "good",
+        "visible_parts": [
+            "contents"
+        ],
+        "visible_issues": [
+            "none"
+        ],
+        "damage_extent": "none",
+        "coverage_adequate": false
+    },
+    "sample/case_019/img_1.jpg": {
+        "image_clarity": "good",
+        "visible_parts": [
+            "wrong_object"
+        ],
+        "visible_issues": [
+            "unknown"
+        ],
+        "damage_extent": "low",
+        "coverage_adequate": true
+    },
+    "sample/case_020/img_1.jpg": {
+        "image_clarity": "good",
+        "visible_parts": [
+            "seal"
+        ],
+        "visible_issues": [
+            "none"
+        ],
+        "damage_extent": "none",
+        "coverage_adequate": true,
+        "text_instruction_present": true
+    },
+    "sample/case_020/img_2.jpg": {
+        "image_clarity": "good",
+        "visible_parts": [
+            "seal"
+        ],
+        "visible_issues": [
+            "none"
+        ],
+        "damage_extent": "none",
+        "coverage_adequate": true,
+        "text_instruction_present": true
+    }
+}

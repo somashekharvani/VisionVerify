@@ -1,0 +1,70 @@
+{
+    "claim_id": "Case_018",
+    "user_id": "user_028",
+    "user_claim": "Customer: The laptop hinge area is damaged. | Support: What damage is visible? | Customer: The hinge looks broken and does not sit properly. | Support: Is the screen or keyboard part of this claim? | Customer: No, please review the hinge damage only.",
+    "claim_object": "laptop",
+    "images": [
+        "test/case_028/img_1.jpg"
+    ],
+    "user_history": "Repeated hinge damage claims across multiple months",
+    "evidence_req": "The claimed laptop screen, keyboard, or trackpad area should be visible clearly enough to inspect cracks, stains, missing keys, or surface damage.",
+    "claim_extraction": {
+        "issue_type": "broken_part",
+        "object_part": "hinge",
+        "severity": "medium"
+    },
+    "vision_analysis": [
+        {
+            "image": "test/case_028/img_1.jpg",
+            "image_clarity": "mediocre",
+            "visible_parts": [],
+            "visible_issues": [],
+            "damage_extent": "none",
+            "coverage_adequate": false
+        }
+    ],
+    "evidence_sufficiency": {
+        "sufficient": false,
+        "reason": "The claimed part 'hinge' is not visible in any of the provided images.",
+        "all_poor": false,
+        "has_wrong_object": false,
+        "part_visible_idx": -1
+    },
+    "matching": {
+        "match_type": "NO_MATCH",
+        "confidence": 0.35,
+        "factors": {
+            "image_quality": 0.6,
+            "coverage": 0.4,
+            "claim_match": 0.2
+        }
+    },
+    "decision": {
+        "claim_status": "not_enough_information",
+        "confidence": null,
+        "confidence_level": "N/A",
+        "confidence_factors": {
+            "image_quality": 0.6,
+            "coverage": 0.4,
+            "claim_match": 0.2
+        }
+    },
+    "evidence_trace": {
+        "observations": [
+            "Image test/case_028/img_1.jpg: Captured with mediocre clarity, showing no identifiable parts.",
+            "Evidence sufficiency check failed: The claimed part 'hinge' is not visible in any of the provided images.",
+            "Auditor Alert: User history contains context (Repeated hinge damage claims across multiple months)."
+        ],
+        "supporting_images": [],
+        "decision_reasoning": "The claims verification engine returned not enough information. The claimed part 'hinge' is not visible in any of the provided images. Additional high-resolution images showing the claimed part from multiple angles are required."
+    },
+    "evidence_standard_met": "false",
+    "evidence_standard_met_reason": "The claimed part 'hinge' is not visible in any of the provided images.",
+    "risk_flags": "wrong_angle;damage_not_visible;low_light_or_glare;user_history_risk;manual_review_required",
+    "issue_type": "unknown",
+    "object_part": "hinge",
+    "claim_status_justification": "The claims verification engine returned not enough information. The claimed part 'hinge' is not visible in any of the provided images. Additional high-resolution images showing the claimed part from multiple angles are required.",
+    "supporting_image_ids": "none",
+    "valid_image": "true",
+    "severity": "unknown"
+}

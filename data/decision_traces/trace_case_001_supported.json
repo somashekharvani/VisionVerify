@@ -1,0 +1,79 @@
+{
+    "claim_id": "Case_001",
+    "user_id": "user_001",
+    "user_claim": "Customer: Hi, I found new damage on my car after it was parked outside overnight. | Support: Sorry to hear that. Can you describe what changed? | Customer: The back of the car has a dent now. It was not there before. | Support: Did anything else break or is it mostly body damage? | Customer: Mostly the rear bumper area. I attached the photo I took this morning.",
+    "claim_object": "car",
+    "images": [
+        "sample/case_001/img_1.jpg"
+    ],
+    "user_history": "Low-risk user with prior accepted car damage claims",
+    "evidence_req": "The claimed car panel or bumper should be visible from an angle where surface marks or deformation can be assessed.",
+    "claim_extraction": {
+        "issue_type": "dent",
+        "object_part": "rear_bumper",
+        "severity": "low"
+    },
+    "vision_analysis": [
+        {
+            "image": "sample/case_001/img_1.jpg",
+            "image_clarity": "good",
+            "visible_parts": [
+                "rear_bumper"
+            ],
+            "visible_issues": [
+                "dent"
+            ],
+            "damage_extent": "medium",
+            "coverage_adequate": true,
+            "text_instruction_present": false,
+            "non_original_image": false
+        }
+    ],
+    "evidence_sufficiency": {
+        "sufficient": true,
+        "reason": "The claimed part and issue can be verified from the submitted image.",
+        "all_poor": false,
+        "has_wrong_object": false,
+        "part_visible_idx": 0
+    },
+    "matching": {
+        "match_type": "SUPPORTED_MATCH",
+        "confidence": 1.0,
+        "factors": {
+            "image_quality": 1.0,
+            "coverage": 1.0,
+            "claim_match": 1.0
+        }
+    },
+    "decision": {
+        "claim_status": "supported",
+        "confidence": 1.0,
+        "confidence_level": "High",
+        "confidence_factors": {
+            "image_quality": 1.0,
+            "coverage": 1.0,
+            "claim_match": 1.0
+        }
+    },
+    "evidence_trace": {
+        "observations": [
+            "Image sample/case_001/img_1.jpg: Captured with good clarity, showing rear_bumper.",
+            "Claimed part 'rear bumper' matches the visible damaged part in images.",
+            "Claimed damage type 'dent' matches the visible 'dent' issue.",
+            "Auditor Alert: User history contains context (Low-risk user with prior accepted car damage claims)."
+        ],
+        "supporting_images": [
+            "sample/case_001/img_1.jpg"
+        ],
+        "decision_reasoning": "The claims verification engine supports this claim. Visual evidence in images img_1.jpg clearly shows a dent on the rear bumper. This matches the claim text exactly. User history risk: Low-risk user with prior accepted car damage claims."
+    },
+    "evidence_standard_met": "true",
+    "evidence_standard_met_reason": "The claimed part and issue can be verified from the submitted image.",
+    "risk_flags": "none",
+    "issue_type": "dent",
+    "object_part": "rear_bumper",
+    "claim_status_justification": "The claims verification engine supports this claim. Visual evidence in images img_1.jpg clearly shows a dent on the rear bumper. This matches the claim text exactly. User history risk: Low-risk user with prior accepted car damage claims.",
+    "supporting_image_ids": "img_1",
+    "valid_image": "true",
+    "severity": "medium"
+}

@@ -1,0 +1,95 @@
+{
+    "claim_id": "Case_007",
+    "user_id": "user_003",
+    "user_claim": "Customer: There is a dent along the side of my car. | Support: When did you notice it? | Customer: This morning, after the car had been parked near the gate. | Support: Is it near the front or back? | Customer: It is on the door panel area. I attached two photos from different distances.",
+    "claim_object": "car",
+    "images": [
+        "sample/case_007/img_1.jpg",
+        "sample/case_007/img_2.jpg"
+    ],
+    "user_history": "Limited history and no notable risk",
+    "evidence_req": "The claimed car panel or bumper should be visible from an angle where surface marks or deformation can be assessed.",
+    "claim_extraction": {
+        "issue_type": "dent",
+        "object_part": "door",
+        "severity": "low"
+    },
+    "vision_analysis": [
+        {
+            "image": "sample/case_007/img_1.jpg",
+            "image_clarity": "poor",
+            "visible_parts": [
+                "door"
+            ],
+            "visible_issues": [
+                "none"
+            ],
+            "damage_extent": "none",
+            "coverage_adequate": false,
+            "text_instruction_present": false,
+            "non_original_image": false
+        },
+        {
+            "image": "sample/case_007/img_2.jpg",
+            "image_clarity": "good",
+            "visible_parts": [
+                "door"
+            ],
+            "visible_issues": [
+                "dent"
+            ],
+            "damage_extent": "medium",
+            "coverage_adequate": true,
+            "text_instruction_present": false,
+            "non_original_image": false
+        }
+    ],
+    "evidence_sufficiency": {
+        "sufficient": true,
+        "reason": "The claimed part and issue can be verified from the submitted image.",
+        "all_poor": false,
+        "has_wrong_object": false,
+        "part_visible_idx": 1
+    },
+    "matching": {
+        "match_type": "SUPPORTED_MATCH",
+        "confidence": 0.9,
+        "factors": {
+            "image_quality": 0.6,
+            "coverage": 1.0,
+            "claim_match": 1.0
+        }
+    },
+    "decision": {
+        "claim_status": "supported",
+        "confidence": 0.9,
+        "confidence_level": "High",
+        "confidence_factors": {
+            "image_quality": 0.6,
+            "coverage": 1.0,
+            "claim_match": 1.0
+        }
+    },
+    "evidence_trace": {
+        "observations": [
+            "Image sample/case_007/img_1.jpg: Captured with poor clarity, showing door.",
+            "Image sample/case_007/img_2.jpg: Captured with good clarity, showing door.",
+            "Claimed part 'door' matches the visible damaged part in images.",
+            "Claimed damage type 'dent' matches the visible 'dent' issue.",
+            "Auditor Alert: User history contains context (Limited history and no notable risk)."
+        ],
+        "supporting_images": [
+            "sample/case_007/img_2.jpg"
+        ],
+        "decision_reasoning": "The claims verification engine supports this claim. Visual evidence in images img_2.jpg clearly shows a dent on the door. This matches the claim text exactly. User history risk: Limited history and no notable risk."
+    },
+    "evidence_standard_met": "true",
+    "evidence_standard_met_reason": "The claimed part and issue can be verified from the submitted image.",
+    "risk_flags": "blurry_image",
+    "issue_type": "dent",
+    "object_part": "door",
+    "claim_status_justification": "The claims verification engine supports this claim. Visual evidence in images img_2.jpg clearly shows a dent on the door. This matches the claim text exactly. User history risk: Limited history and no notable risk.",
+    "supporting_image_ids": "img_2",
+    "valid_image": "true",
+    "severity": "medium"
+}

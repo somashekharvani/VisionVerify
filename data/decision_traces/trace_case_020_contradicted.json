@@ -1,0 +1,95 @@
+{
+    "claim_id": "Case_020",
+    "user_id": "user_034",
+    "user_claim": "Customer: My delivery box arrived opened. | Support: Was the package crushed or was the seal affected? | Customer: The seal area looked torn when I received it. | Support: Are you asking us to review the package condition or the item inside? | Customer: The package condition. I want the torn-open package reviewed.",
+    "claim_object": "package",
+    "images": [
+        "sample/case_020/img_1.jpg",
+        "sample/case_020/img_2.jpg"
+    ],
+    "user_history": "Prior label damage image was unreadable",
+    "evidence_req": "The package exterior and claimed side, corner, flap, or seal should be visible clearly enough to inspect packaging damage.",
+    "claim_extraction": {
+        "issue_type": "torn_packaging",
+        "object_part": "seal",
+        "severity": "medium"
+    },
+    "vision_analysis": [
+        {
+            "image": "sample/case_020/img_1.jpg",
+            "image_clarity": "good",
+            "visible_parts": [
+                "seal"
+            ],
+            "visible_issues": [
+                "none"
+            ],
+            "damage_extent": "none",
+            "coverage_adequate": true,
+            "text_instruction_present": true,
+            "non_original_image": false
+        },
+        {
+            "image": "sample/case_020/img_2.jpg",
+            "image_clarity": "good",
+            "visible_parts": [
+                "seal"
+            ],
+            "visible_issues": [
+                "none"
+            ],
+            "damage_extent": "none",
+            "coverage_adequate": true,
+            "text_instruction_present": true,
+            "non_original_image": false
+        }
+    ],
+    "evidence_sufficiency": {
+        "sufficient": true,
+        "reason": "The claimed part is visible and intact with no signs of damage.",
+        "all_poor": false,
+        "has_wrong_object": false,
+        "part_visible_idx": 0
+    },
+    "matching": {
+        "match_type": "CONTRADICTED_MATCH",
+        "confidence": 0.95,
+        "factors": {
+            "image_quality": 1.0,
+            "coverage": 1.0,
+            "claim_match": 0.9
+        }
+    },
+    "decision": {
+        "claim_status": "contradicted",
+        "confidence": 0.95,
+        "confidence_level": "High",
+        "confidence_factors": {
+            "image_quality": 1.0,
+            "coverage": 1.0,
+            "claim_match": 0.9
+        }
+    },
+    "evidence_trace": {
+        "observations": [
+            "Image sample/case_020/img_1.jpg: Captured with good clarity, showing seal.",
+            "Image sample/case_020/img_2.jpg: Captured with good clarity, showing seal.",
+            "Claimed part 'seal' is visible in images, but shows no signs of 'torn packaging' damage.",
+            "Auditor Alert: User history contains context (Prior label damage image was unreadable)."
+        ],
+        "supporting_images": [
+            "sample/case_020/img_1.jpg",
+            "sample/case_020/img_2.jpg"
+        ],
+        "decision_reasoning": "The claims verification engine contradicts this claim. Visual evidence shows that the seal is visible and intact with no signs of the claimed torn packaging. User history risk: Prior label damage image was unreadable."
+    },
+    "evidence_standard_met": "true",
+    "evidence_standard_met_reason": "The claimed part is visible and intact with no signs of damage.",
+    "risk_flags": "damage_not_visible;text_instruction_present;user_history_risk;manual_review_required",
+    "issue_type": "none",
+    "object_part": "seal",
+    "claim_status_justification": "The claims verification engine contradicts this claim. Visual evidence shows that the seal is visible and intact with no signs of the claimed torn packaging. User history risk: Prior label damage image was unreadable.",
+    "supporting_image_ids": "img_1;img_2",
+    "valid_image": "true",
+    "severity": "none"
+}
