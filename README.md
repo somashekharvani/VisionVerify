@@ -50,26 +50,26 @@ python evaluator.py --mode synthetic
   - `decision_trace.json`: Comprehensive JSON trace logging all intermediate stages for audit.
 
 ### 3. Mode B: Run Real Challenge Evaluation
-To run the evaluation dynamically invoking the real Gemini Vision API, supply your API key:
+To run the evaluation dynamically invoking the Vision-Language Model (VLM) API, supply your API key:
 
 **On Windows (PowerShell):**
 ```powershell
-$env:GEMINI_API_KEY="your-gemini-api-key"
+$env:GEMINI_API_KEY="your-vlm-api-key"
 python evaluator.py --mode challenge --csv data/sample_claims.csv --images_dir data/images
 ```
 
 **On Windows (CMD):**
 ```cmd
-set GEMINI_API_KEY="your-gemini-api-key"
+set GEMINI_API_KEY="your-vlm-api-key"
 python evaluator.py --mode challenge --csv data/sample_claims.csv --images_dir data/images
 ```
 
 ### 4. Live Auditing Custom Claims (Live Check)
-You can run a live verification of any arbitrary claim and image combination using the Gemini API via the CLI:
+You can run a live verification of any arbitrary claim and image combination using the Vision-Language Model (VLM) API via the CLI:
 
 ```powershell
 # Place your image (e.g. 'my_damaged_car.jpg') inside data/images/
-$env:GEMINI_API_KEY="your-gemini-api-key"
+$env:GEMINI_API_KEY="your-vlm-api-key"
 python live_check.py --claim "cracked passenger door panel" --images "my_damaged_car.jpg"
 ```
 
